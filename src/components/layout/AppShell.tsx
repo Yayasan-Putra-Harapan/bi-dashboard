@@ -45,8 +45,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="bg-background text-foreground flex min-h-screen">
       {/* Sidebar Desktop */}
-      <aside className="bg-sidebar border-sidebar-border hidden w-64 shrink-0 flex-col border-r lg:flex">
-        <div className="border-sidebar-border flex h-16 items-center gap-2.5 border-b px-5">
+      <aside className="bg-sidebar border-sidebar-border fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r lg:flex">
+        <div className="border-sidebar-border flex h-16 shrink-0 items-center gap-2.5 border-b px-5">
           <div className="bg-primary text-primary-foreground flex size-8 items-center justify-center rounded-lg">
             <BarChart3 className="size-4" />
           </div>
@@ -58,7 +58,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         </div>
 
-        <nav className="flex-1 space-y-1 p-3">
+        <nav className="flex-1 space-y-1 overflow-y-auto p-3">
           {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}
@@ -126,7 +126,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <X className="size-4" />
               </Button>
             </div>
-            <nav className="flex-1 space-y-1 p-3">
+            <nav className="flex-1 space-y-1 overflow-y-auto p-3">
               {NAV_ITEMS.map((item) => (
                 <NavLink
                   key={item.to}
@@ -163,7 +163,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       ) : null}
 
       {/* Main Content */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col lg:pl-64">
         <header className="bg-background/95 supports-backdrop-filter:bg-background/60 sticky top-0 z-30 flex h-16 items-center justify-between border-b px-4 backdrop-blur lg:px-6">
           <div className="flex items-center gap-3">
             <Button
